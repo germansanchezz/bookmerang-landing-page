@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmerang – Intercambia libros con tu comunidad</title>
+    
+    <!-- Fuentes y Iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        :root {
+            --coral: #e07a5f;
+            --navy: #3d405b;
+            --cream: #fdfbf7;
+            --gold: #f2cc8f;
+            --green: #81b29a;
+            --text-secondary: #9e9aad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff8f5 0%, #fdfbf7 50%, #eef2ff 100%);
+            overflow: hidden;
+        }
+
+        /* Blobs decorativos */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(40px);
+            opacity: 0.15;
+        }
+
+        /* Logo animado */
+        .logo-container {
+            position: relative;
+            margin-bottom: 32px;
+            animation: float 3.8s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .logo-icon-box {
+            background-color: var(--coral);
+            border-radius: 26px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(224, 122, 95, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon-box ion-icon {
+            font-size: 60px;
+            color: white;
+        }
+
+        .brand-text {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 10px;
+            z-index: 1;
+        }
+
+        .brand-underline {
+            width: 68px;
+            height: 4px;
+            background-color: var(--coral);
+            border-radius: 2px;
+            margin: 0 auto 18px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 36px;
+            z-index: 1;
+        }
+
+        .cta-button {
+            background-color: var(--coral);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 16px rgba(224, 122, 95, 0.4);
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:active {
+            transform: scale(0.96);
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 60px 20px;
+            background-color: #f7f4ef;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .features-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #e8e4dc;
+            transition: translateY 0.3s;
+        }
+
+        .feature-icon-bg {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* --- Install Guide (Accordion) --- */
+        .install-wrapper {
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .install-card {
+            background: white;
+            border-radius: 18px;
+            border: 1px solid #e8e4dc;
+            overflow: hidden;
+        }
+
+        .install-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .install-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .install-body {
+            padding: 0 20px 20px;
+            display: none;
+            border-top: 1px solid #f0ece5;
+        }
+
+        .install-body.active {
+            display: block;
+        }
+
+        .browser-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #81b29a18;
+            color: var(--green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 15px 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .step-num {
+            background: var(--coral);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--navy);
+            color: white;
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .footer-icon {
+            background: var(--coral);
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .social-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .copyright {
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (min-width: 768px) {
+            .brand-text { font-size: 64px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <!-- Blobs -->
+        <div class="blob" style="width: 300px; height: 300px; background: var(--coral); top: -100px; right: -100px;"></div>
+        <div class="blob" style="width: 250px; height: 250px; background: var(--green); bottom: -50px; left: -100px;"></div>
+
+        <div class="logo-container">
+            <div class="logo-icon-box">
+                <ion-icon name="book-outline"></ion-icon>
+            </div>
+        </div>
+
+        <h1 class="brand-text">Bookmerang</h1>
+        <div class="brand-underline"></div>
+        
+        <p class="tagline">Intercambia libros con tu comunidad y da una segunda vida a tus lecturas favoritas</p>
+
+        <button class="cta-button" onclick="handleStart()">
+            Comenzar
+            <ion-icon name="arrow-forward"></ion-icon>
+        </button>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <h2 class="section-title">¿Por qué Bookmerang?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon-bg" style="background: #e07a5f28;">
+                    <ion-icon name="swap-horizontal-outline" style="color: var(--coral); font-size: 28px;"></ion-icon>
+                </div>
+                <h3>Intercambia</h3>
+                <p>Cambia libros con lectores cercanos a ti de forma totalmente gratuita</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-bg" style="background: #81b29a28;">
+                    <ion-icon name="search-outline" style="color: var(--green); font-size: 28px;"></ion-icon>
+                </div>
+                <h3>Descubre</h3>
+                <p>Encuentra tu próxima lectura favorita entre miles de títulos</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon-bg" style="background: #f2cc8f28;">
+                    <ion-icon name="people-outline" style="color: var(--gold); font-size: 28px;"></ion-icon>
+                </div>
+                <h3>Conecta</h3>
+                <p>Únete a una comunidad vibrante de amantes de los libros</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTALL GUIDE -->
+    <div class="install-wrapper">
+        <div class="install-card">
+            <div class="install-header" onclick="toggleInstall()">
+                <div class="install-header-left">
+                    <div style="background: #e07a5f20; padding: 8px; border-radius: 10px; display: flex;">
+                        <ion-icon name="phone-portrait-outline" style="color: var(--coral);"></ion-icon>
+                    </div>
+                    <span>Añade Bookmerang a tu móvil</span>
+                </div>
+                <ion-icon name="chevron-down-outline" id="chevron"></ion-icon>
+            </div>
+            
+            <div class="install-body" id="installContent">
+                <div class="browser-badge">
+                    <ion-icon name="information-circle-outline"></ion-icon>
+                    <span id="browserName">Tu navegador</span>
+                </div>
+                <div id="stepsList">
+                    <!-- Pasos dinámicos -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">
+            <div class="footer-icon">
+                <ion-icon name="book-outline" style="font-size: 16px;"></ion-icon>
+            </div>
+            <span style="font-weight: 700; font-size: 20px;">Bookmerang</span>
+        </div>
+
+        <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 12px; opacity: 0.6;">Síguenos</p>
+        
+        <div class="social-links">
+            <a href="https://www.instagram.com/bookmerang.app/" class="social-btn"><ion-icon name="logo-instagram"></ion-icon></a>
+            <a href="https://www.tiktok.com/@bookmerang.app" class="social-btn"><ion-icon name="logo-tiktok"></ion-icon></a>
+        </div>
+
+        <p class="copyright">© 2026 Bookmerang. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Lógica de navegación simulada
+        function handleStart() {
+            localStorage.setItem("hasVisited", "true");
+            alert("Redirigiendo a la App... (En un entorno real, aquí irías a /login)");
+        }
+
+        // Lógica del acordeón e instalación
+        function toggleInstall() {
+            const content = document.getElementById('installContent');
+            const chevron = document.getElementById('chevron');
+            const isActive = content.classList.contains('active');
+            
+            content.classList.toggle('active');
+            chevron.style.transform = isActive ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+
+        // Detección de navegador
+        const INSTALL_STEPS = {
+            "safari-ios": {
+                title: "Safari (iPhone / iPad)",
+                steps: ["Toca el icono Compartir (□↑) en la barra inferior", "Selecciona 'Añadir a pantalla de inicio'", "Pulsa 'Añadir' para confirmar"]
+            },
+            "chrome-android": {
+                title: "Chrome (Android)",
+                steps: ["Toca el icono ⋮ en la esquina superior derecha", "Selecciona 'Añadir a la pantalla de inicio'", "Pulsa 'Añadir' para confirmar"]
+            },
+            "other": {
+                title: "Tu navegador",
+                steps: ["Abre el menú de tu navegador (⋮ o ···)", "Busca 'Instalar app' o 'Añadir a pantalla de inicio'", "Confirma para tener acceso rápido"]
+            }
+        };
+
+        function detectBrowser() {
+            const ua = navigator.userAgent;
+            const isIOS = /iPhone|iPad|iPod/.test(ua);
+            let type = "other";
+
+            if (isIOS) {
+                type = "safari-ios";
+            } else if (/Android/.test(ua) && /Chrome/.test(ua)) {
+                type = "chrome-android";
+            }
+
+            const info = INSTALL_STEPS[type];
+            document.getElementById('browserName').innerText = info.title;
+            
+            const list = document.getElementById('stepsList');
+            list.innerHTML = info.steps.map((step, i) => `
+                <div class="step">
+                    <div class="step-num">${i + 1}</div>
+                    <p>${step}</p>
+                </div>
+            `).join('');
+        }
+
+        // Inicializar
+        detectBrowser();
+    </script>
+</body>
+</html>
