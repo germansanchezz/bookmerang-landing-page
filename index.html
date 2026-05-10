@@ -4,466 +4,954 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bookmerang – Intercambia libros con tu comunidad</title>
-    
-    <!-- Fuentes y Iconos -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
     <style>
         :root {
-            --coral: #e07a5f;
-            --navy: #3d405b;
-            --cream: #fdfbf7;
-            --gold: #f2cc8f;
-            --green: #81b29a;
+            --coral:    #e07a5f;
+            --navy:     #3d405b;
+            --cream:    #fdfbf7;
+            --gold:     #f2cc8f;
+            --green:    #81b29a;
             --text-secondary: #9e9aad;
+            --coral-faint: rgba(224,122,95,0.10);
+            --green-faint: rgba(129,178,154,0.12);
+            --gold-faint:  rgba(242,204,143,0.14);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Outfit', sans-serif;
-        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--cream);
+            background: var(--cream);
             color: var(--navy);
+            font-family: 'Outfit', sans-serif;
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* --- Hero Section --- */
-        .hero {
-            position: relative;
-            min-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 80px 24px;
-            text-align: center;
-            background: linear-gradient(135deg, #fff8f5 0%, #fdfbf7 50%, #eef2ff 100%);
-            overflow: hidden;
-        }
-
-        /* Blobs decorativos */
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            z-index: 0;
-            filter: blur(40px);
-            opacity: 0.15;
-        }
-
-        /* Logo animado */
-        .logo-container {
-            position: relative;
-            margin-bottom: 32px;
-            animation: float 3.8s ease-in-out infinite;
-            z-index: 1;
-        }
-
-        .logo-icon-box {
-            background-color: var(--coral);
-            border-radius: 26px;
-            padding: 24px;
-            box-shadow: 0 12px 28px rgba(224, 122, 95, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-icon-box ion-icon {
-            font-size: 60px;
-            color: white;
-        }
-
-        .brand-text {
-            font-size: 48px;
-            font-weight: 700;
-            letter-spacing: -1.5px;
-            margin-bottom: 10px;
-            z-index: 1;
-        }
-
-        .brand-underline {
-            width: 68px;
-            height: 4px;
-            background-color: var(--coral);
-            border-radius: 2px;
-            margin: 0 auto 18px;
-        }
-
-        .tagline {
-            font-size: 18px;
-            color: var(--text-secondary);
-            max-width: 500px;
-            margin-bottom: 36px;
-            z-index: 1;
-        }
-
-        .cta-button {
-            background-color: var(--coral);
-            color: white;
-            padding: 18px 36px;
-            border-radius: 999px;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 8px 16px rgba(224, 122, 95, 0.4);
-            transition: transform 0.2s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .cta-button:active {
-            transform: scale(0.96);
-        }
-
-        /* --- Features Section --- */
-        .features {
-            padding: 60px 20px;
-            background-color: #f7f4ef;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 26px;
-            font-weight: 700;
-            margin-bottom: 32px;
-        }
-
-        .features-grid {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 30px;
-            border-radius: 18px;
-            text-align: center;
-            border: 1px solid #e8e4dc;
-            transition: translateY 0.3s;
-        }
-
-        .feature-icon-bg {
-            width: 60px;
-            height: 60px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-        }
-
-        .feature-card h3 {
-            margin-bottom: 8px;
-            font-size: 18px;
-        }
-
-        .feature-card p {
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        /* --- Install Guide (Accordion) --- */
-        .install-wrapper {
-            padding: 40px 20px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .install-card {
-            background: white;
-            border-radius: 18px;
-            border: 1px solid #e8e4dc;
-            overflow: hidden;
-        }
-
-        .install-header {
-            padding: 20px;
+        /* ══════════════════════════════════════════
+           NAVBAR
+        ══════════════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            padding: 20px 40px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            cursor: pointer;
+            transition: padding .35s, background .35s, box-shadow .35s;
+        }
+        .navbar.scrolled {
+            background: rgba(253,251,247,.94);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 1px 28px rgba(61,64,91,.07);
+            padding: 14px 40px;
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--navy);
+        }
+        .nav-logo-icon {
+            width: 36px; height: 36px;
+            background: var(--coral);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(224,122,95,.35);
+        }
+        .nav-logo-icon ion-icon { color: white; font-size: 18px; }
+        .nav-logo-name {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700; font-size: 20px;
+            letter-spacing: -.4px;
+        }
+        .nav-cta {
+            background: var(--coral);
+            color: white; border: none; cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700; font-size: 14px;
+            padding: 10px 26px; border-radius: 999px;
+            box-shadow: 0 4px 14px rgba(224,122,95,.35);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(224,122,95,.45);
         }
 
-        .install-header-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 700;
+        /* ══════════════════════════════════════════
+           HERO
+        ══════════════════════════════════════════ */
+        .hero {
+            min-height: 100svh;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 120px 24px 80px;
+            position: relative; overflow: hidden;
+            background: var(--cream);
         }
+
+        /* subtle paper grain */
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+            opacity: .7;
+        }
+
+        /* ambient blobs */
+        .blob { position: absolute; border-radius: 50%; filter: blur(72px); pointer-events: none; }
+        .blob-1 { width: 560px; height: 560px; background: rgba(224,122,95,.11); top: -160px; right: -180px; }
+        .blob-2 { width: 420px; height: 420px; background: rgba(129,178,154,.13); bottom: -120px; left: -120px; }
+        .blob-3 { width: 240px; height: 240px; background: rgba(242,204,143,.18); top: 35%; left: 10%; }
+
+        /* drifting book spines (JS-generated) */
+        .floating-books { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .drift-book {
+            position: absolute;
+            border-radius: 3px 7px 7px 3px;
+            opacity: .12;
+            animation: drift var(--dur, 6s) ease-in-out var(--del, 0s) infinite;
+        }
+        @keyframes drift {
+            0%,100% { transform: translateY(0) rotate(var(--rot)); }
+            50%      { transform: translateY(-18px) rotate(var(--rot)); }
+        }
+
+        /* content */
+        .hero-content {
+            position: relative; z-index: 2;
+            display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+            max-width: 660px;
+        }
+
+        /* ── 3-D Book ── */
+        .book-scene {
+            perspective: 1400px;
+            width: 154px; height: 210px;
+            margin-bottom: 52px;
+            cursor: pointer;
+            position: relative;
+        }
+        .book-wrap {
+            width: 100%; height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(8deg) rotateY(28deg);
+            animation: book-hover 5s ease-in-out infinite;
+            transition: transform 1.3s cubic-bezier(.4,0,.2,1);
+        }
+        .book-wrap.opened {
+            animation: none;
+            transform: rotateX(8deg) rotateY(28deg);
+        }
+        @keyframes book-hover {
+            0%,100% { transform: rotateX(8deg) rotateY(28deg) translateY(0); }
+            50%      { transform: rotateX(8deg) rotateY(28deg) translateY(-9px); }
+        }
+        /* back */
+        .b-back {
+            position: absolute; inset: 0;
+            background: linear-gradient(140deg, #b85a42 0%, #a04838 100%);
+            border-radius: 3px 10px 10px 3px;
+            transform: translateZ(-12px);
+        }
+        /* pages */
+        .b-pages {
+            position: absolute;
+            top: 5px; bottom: 5px; left: 5px; right: -3px;
+            background: linear-gradient(to right, #ccc7ba 0%, #e8e3d8 20%, #f6f2ea 100%);
+            border-radius: 0 7px 7px 0;
+            transform: translateZ(-3px);
+            overflow: hidden;
+        }
+        .b-pages::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: repeating-linear-gradient(
+                transparent, transparent 7px,
+                rgba(0,0,0,.045) 7px, rgba(0,0,0,.045) 8px
+            );
+        }
+        /* front cover – rotates around left edge */
+        .b-front {
+            position: absolute; inset: 0;
+            background: linear-gradient(140deg, var(--coral) 0%, #ca6245 100%);
+            border-radius: 3px 10px 10px 3px;
+            transform-origin: left center;
+            transform: translateZ(8px);
+            transform-style: preserve-3d;
+            transition: transform 1.4s cubic-bezier(.4,0,.2,1);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .b-front::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(140deg, rgba(255,255,255,.18) 0%, transparent 55%);
+        }
+        .b-front ion-icon {
+            font-size: 50px;
+            color: rgba(255,255,255,.88);
+            position: relative;
+        }
+        .b-front-label {
+            position: absolute; bottom: 14px;
+            font-family: 'Playfair Display', serif;
+            font-size: 10px; letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.65);
+        }
+        /* open state */
+        .book-scene.is-open .b-front {
+            transform: translateZ(8px) rotateY(-162deg);
+        }
+        /* shadow */
+        .book-shadow {
+            position: absolute; bottom: -18px;
+            left: 50%; transform: translateX(-50%);
+            width: 110px; height: 18px;
+            background: radial-gradient(ellipse, rgba(61,64,91,.22) 0%, transparent 70%);
+            animation: shadow-anim 5s ease-in-out infinite;
+        }
+        @keyframes shadow-anim {
+            0%,100% { transform: translateX(-50%) scaleX(1); opacity: .22; }
+            50%      { transform: translateX(-50%) scaleX(.8); opacity: .12; }
+        }
+
+        /* hero text */
+        .hero-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: var(--green-faint);
+            border: 1px solid rgba(129,178,154,.3);
+            color: var(--green);
+            padding: 6px 18px; border-radius: 999px;
+            font-size: 13px; font-weight: 600;
+            letter-spacing: .4px;
+            margin-bottom: 22px;
+            opacity: 0;
+            animation: fade-up .6s ease .15s forwards;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(56px, 11vw, 96px);
+            font-weight: 700;
+            line-height: .92;
+            letter-spacing: -2.5px;
+            margin-bottom: 26px;
+            opacity: 0;
+            animation: fade-up .65s ease .35s forwards;
+        }
+        .hero-title em { font-style: italic; color: var(--coral); }
+        .hero-tagline {
+            font-size: clamp(15px, 2.4vw, 18px);
+            color: var(--text-secondary);
+            max-width: 460px;
+            font-weight: 400; line-height: 1.7;
+            margin-bottom: 42px;
+            opacity: 0;
+            animation: fade-up .65s ease .55s forwards;
+        }
+        .hero-actions {
+            display: flex; gap: 16px;
+            align-items: center; flex-wrap: wrap; justify-content: center;
+            opacity: 0;
+            animation: fade-up .65s ease .72s forwards;
+        }
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn-primary {
+            background: var(--coral); color: white;
+            border: none; cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700; font-size: 16px;
+            padding: 16px 38px; border-radius: 999px;
+            display: inline-flex; align-items: center; gap: 10px;
+            box-shadow: 0 8px 28px rgba(224,122,95,.42);
+            transition: transform .2s, box-shadow .2s;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(224,122,95,.52);
+        }
+        .btn-primary:active { transform: scale(.97); }
+
+        .btn-ghost {
+            color: var(--navy); font-size: 15px; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 7px;
+            text-decoration: none; opacity: .6;
+            transition: opacity .2s;
+        }
+        .btn-ghost:hover { opacity: 1; }
+
+        /* scroll cue */
+        .scroll-cue {
+            position: absolute; bottom: 28px;
+            left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            opacity: 0;
+            animation: fade-up .7s ease 1.3s forwards;
+        }
+        .scroll-cue span {
+            font-size: 10px; letter-spacing: 2.5px;
+            text-transform: uppercase; color: var(--text-secondary);
+        }
+        .scroll-line {
+            width: 1px; height: 38px;
+            background: linear-gradient(to bottom, var(--text-secondary), transparent);
+            animation: line-grow 2.2s ease-in-out infinite;
+        }
+        @keyframes line-grow {
+            0%,100% { transform: scaleY(1); transform-origin: top; opacity: .5; }
+            50%      { transform: scaleY(.45); transform-origin: top; opacity: .2; }
+        }
+
+
+        /* ══════════════════════════════════════════
+           SHARED SECTION CHROME
+        ══════════════════════════════════════════ */
+        .sec-eyebrow {
+            text-align: center;
+            font-size: 11px; font-weight: 700; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--coral);
+            margin-bottom: 14px;
+        }
+        .sec-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 700; line-height: 1.18;
+            margin-bottom: 60px;
+        }
+        .sec-title em { font-style: italic; color: var(--coral); }
+
+        /* scroll-reveal base */
+        .sr {
+            opacity: 0; transform: translateY(36px);
+            transition: opacity .65s ease, transform .65s ease;
+        }
+        .sr.visible { opacity:1; transform:none; }
+        .sr-d1 { transition-delay: .12s; }
+        .sr-d2 { transition-delay: .24s; }
+        .sr-d3 { transition-delay: .36s; }
+
+        /* ══════════════════════════════════════════
+           FEATURES
+        ══════════════════════════════════════════ */
+        .features { padding: 110px 24px; background: var(--cream); }
+        .features-grid {
+            max-width: 1080px; margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+        .feat-card {
+            background: white;
+            border-radius: 26px;
+            padding: 42px 36px;
+            border: 1px solid rgba(61,64,91,.07);
+            position: relative; overflow: hidden;
+            opacity: 0; transform: translateY(40px);
+            transition: opacity .6s ease, transform .6s ease, box-shadow .3s;
+        }
+        .feat-card.visible { opacity:1; transform:none; }
+        .feat-card:nth-child(2) { transition-delay:.14s; }
+        .feat-card:nth-child(3) { transition-delay:.28s; }
+        .feat-card::after {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--accent, var(--coral));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform .4s ease;
+        }
+        .feat-card:hover::after { transform: scaleX(1); }
+        .feat-card:hover {
+            box-shadow: 0 22px 64px rgba(61,64,91,.1);
+            transform: translateY(-5px);
+        }
+        .feat-card.visible:hover { transform: translateY(-5px); }
+        .feat-ghost-num {
+            position: absolute; top: 20px; right: 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 80px; font-weight: 700; line-height: 1;
+            color: rgba(61,64,91,.045);
+            pointer-events: none; user-select: none;
+        }
+        .feat-icon {
+            width: 62px; height: 62px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 26px;
+        }
+        .feat-icon ion-icon { font-size: 28px; }
+        .feat-card h3 { font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+        .feat-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.68; }
+
+        /* ══════════════════════════════════════════
+           HOW IT WORKS
+        ══════════════════════════════════════════ */
+        .how {
+            padding: 110px 24px;
+            background: #f4f0e9;
+            position: relative; overflow: hidden;
+        }
+        .how::before {
+            content: '';
+            position: absolute; inset: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse at 75% 60%, rgba(224,122,95,.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 22% 45%, rgba(129,178,154,.09) 0%, transparent 55%);
+        }
+        .steps-wrap { max-width: 880px; margin: 0 auto; position: relative; }
+
+        /* connecting line between circles */
+        .step-connector {
+            position: absolute;
+            top: 31px;                  /* vertically centre on the circles */
+            left: calc(16.66% + 32px);  /* after first circle centre */
+            right: calc(16.66% + 32px); /* before last circle centre */
+            height: 2px;
+            background: linear-gradient(to right, var(--coral), var(--gold), var(--green));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 1.1s cubic-bezier(.4,0,.2,1) .4s;
+        }
+        .step-connector.visible { transform: scaleX(1); }
+
+        .steps-grid {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 32px; position: relative;
+        }
+        .step {
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center;
+            opacity: 0; transform: translateY(30px);
+            transition: opacity .55s ease, transform .55s ease;
+        }
+        .step.visible { opacity:1; transform:none; }
+        .step:nth-child(2) { transition-delay:.18s; }
+        .step:nth-child(3) { transition-delay:.36s; }
+
+        .step-circle {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: white;
+            border: 2px solid var(--c, var(--coral));
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; font-weight: 700;
+            color: var(--c, var(--coral));
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px rgba(61,64,91,.09);
+            position: relative; z-index: 1;
+        }
+        .step-icon-box {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: white;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 24px rgba(61,64,91,.1);
+            margin: 0 auto 18px;
+        }
+        .step-icon-box ion-icon { font-size: 26px; }
+        .step h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+        .step p  { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; max-width: 200px; }
+
+        /* ══════════════════════════════════════════
+           INSTALL
+        ══════════════════════════════════════════ */
+        .install-section { padding: 90px 24px; background: var(--cream); }
+        .install-wrapper { max-width: 620px; margin: 0 auto; }
+        .install-card {
+            background: white;
+            border-radius: 26px;
+            border: 1px solid rgba(61,64,91,.08);
+            box-shadow: 0 6px 36px rgba(61,64,91,.07);
+            overflow: hidden;
+            opacity: 0; transform: translateY(30px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+        .install-card.visible { opacity:1; transform:none; }
+
+        .install-header {
+            padding: 26px 30px;
+            display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer; user-select: none;
+            transition: background .2s;
+        }
+        .install-header:hover { background: rgba(61,64,91,.02); }
+        .ih-left { display: flex; align-items: center; gap: 16px; }
+        .ih-icon {
+            width: 46px; height: 46px; border-radius: 13px;
+            background: var(--coral-faint);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .ih-icon ion-icon { color: var(--coral); font-size: 22px; }
+        .ih-text strong { display: block; font-size: 16px; font-weight: 700; }
+        .ih-text span   { font-size: 13px; color: var(--text-secondary); }
+        .ih-chevron {
+            color: var(--text-secondary); font-size: 20px;
+            transition: transform .35s ease;
+        }
+        .ih-chevron.up { transform: rotate(180deg); }
 
         .install-body {
-            padding: 0 20px 20px;
-            display: none;
-            border-top: 1px solid #f0ece5;
+            max-height: 0; overflow: hidden;
+            transition: max-height .5s cubic-bezier(.4,0,.2,1);
         }
-
-        .install-body.active {
-            display: block;
+        .install-body.active { max-height: 360px; }
+        .install-body-inner {
+            padding: 6px 30px 30px;
+            border-top: 1px solid rgba(61,64,91,.06);
         }
-
-        .browser-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #81b29a18;
+        .browser-pill {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: var(--green-faint);
+            border: 1px solid rgba(129,178,154,.28);
             color: var(--green);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            margin: 15px 0;
+            padding: 6px 14px; border-radius: 999px;
+            font-size: 13px; font-weight: 600;
+            margin: 16px 0 20px;
+        }
+        .step-row {
+            display: flex; gap: 14px; align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .step-dot {
+            width: 26px; height: 26px; border-radius: 50%;
+            background: var(--coral); color: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700; flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-row p { font-size: 14px; line-height: 1.5; padding-top: 3px; }
+
+        /* ══════════════════════════════════════════
+           CTA BAND
+        ══════════════════════════════════════════ */
+        .cta-band {
+            background: var(--navy);
+            padding: 90px 24px;
+            text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .cta-band::before {
+            content: '';
+            position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse at 50% 110%, rgba(224,122,95,.28) 0%, transparent 58%);
+        }
+        .cta-band h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 5vw, 50px);
+            font-weight: 700; color: white;
+            margin-bottom: 14px; position: relative;
+        }
+        .cta-band h2 em { font-style: italic; color: var(--gold); }
+        .cta-band p {
+            color: rgba(255,255,255,.5); font-size: 16px;
+            margin-bottom: 44px; position: relative;
         }
 
-        .step {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
-            font-size: 14px;
-        }
-
-        .step-num {
-            background: var(--coral);
-            color: white;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-weight: 700;
-            font-size: 12px;
-        }
-
-        /* --- Footer --- */
+        /* ══════════════════════════════════════════
+           FOOTER
+        ══════════════════════════════════════════ */
         footer {
-            background-color: var(--navy);
-            color: white;
-            padding: 60px 20px 40px;
+            background: var(--navy);
+            border-top: 1px solid rgba(255,255,255,.06);
+            padding: 52px 24px 40px;
             text-align: center;
         }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
+        .footer-logo-wrap {
+            display: inline-flex; align-items: center; gap: 10px;
+            text-decoration: none; margin-bottom: 12px;
         }
-
-        .footer-icon {
-            background: var(--coral);
-            padding: 8px;
+        .footer-logo-icon {
+            width: 30px; height: 30px; background: var(--coral);
             border-radius: 8px;
-            display: flex;
+            display: flex; align-items: center; justify-content: center;
         }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 20px 0;
+        .footer-logo-icon ion-icon { color: white; font-size: 15px; }
+        .footer-logo-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px; font-weight: 700; color: white;
         }
-
+        .footer-tagline {
+            font-size: 13px; color: rgba(255,255,255,.35);
+            margin-bottom: 28px;
+        }
+        .social-row {
+            display: flex; justify-content: center; gap: 12px;
+            margin-bottom: 36px;
+        }
         .social-btn {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 20px;
-            transition: 0.3s;
+            width: 44px; height: 44px; border-radius: 12px;
+            background: rgba(255,255,255,.08);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 20px;
+            text-decoration: none;
+            transition: background .2s, transform .2s;
         }
+        .social-btn:hover { background: var(--coral); transform: translateY(-3px); }
+        .footer-rule { height:1px; background: rgba(255,255,255,.08); margin-bottom: 24px; }
+        .footer-copy { font-size: 12px; color: rgba(255,255,255,.28); }
 
-        .social-btn:hover {
-            background: rgba(255,255,255,0.2);
+        /* ══════════════════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .navbar { padding: 16px 20px; }
+            .navbar.scrolled { padding: 12px 20px; }
+
+            .steps-grid { grid-template-columns: 1fr; gap: 44px; }
+            .step-connector { display: none; }
+            .step p { max-width: none; }
         }
-
-        .copyright {
-            font-size: 12px;
-            opacity: 0.5;
-        }
-
-        /* --- Animations --- */
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @media (min-width: 768px) {
-            .brand-text { font-size: 64px; }
+        @media (max-width: 480px) {
+            .features-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- HERO -->
-    <section class="hero">
-        <!-- Blobs -->
-        <div class="blob" style="width: 300px; height: 300px; background: var(--coral); top: -100px; right: -100px;"></div>
-        <div class="blob" style="width: 250px; height: 250px; background: var(--green); bottom: -50px; left: -100px;"></div>
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+            <ion-icon name="book-outline"></ion-icon>
+        </div>
+        <span class="nav-logo-name">Bookmerang</span>
+    </a>
+    <button class="nav-cta" onclick="handleStart()">Comenzar</button>
+</nav>
 
-        <div class="logo-container">
-            <div class="logo-icon-box">
-                <ion-icon name="book-outline"></ion-icon>
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="floating-books" aria-hidden="true"></div>
+
+    <div class="hero-content">
+
+        <!-- 3-D Book -->
+        <div class="book-scene" id="bookScene" onclick="toggleBook()" title="Toca el libro">
+            <div class="book-wrap" id="bookWrap">
+                <div class="b-back"></div>
+                <div class="b-pages"></div>
+                <div class="b-front">
+                    <ion-icon name="book"></ion-icon>
+                    <span class="b-front-label">Bookmerang</span>
+                </div>
             </div>
+            <div class="book-shadow"></div>
         </div>
 
-        <h1 class="brand-text">Bookmerang</h1>
-        <div class="brand-underline"></div>
-        
-        <p class="tagline">Intercambia libros con tu comunidad y da una segunda vida a tus lecturas favoritas</p>
-
-        <button class="cta-button" onclick="handleStart()">
-            Comenzar
-            <ion-icon name="arrow-forward"></ion-icon>
-        </button>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="features">
-        <h2 class="section-title">¿Por qué Bookmerang?</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon-bg" style="background: #e07a5f28;">
-                    <ion-icon name="swap-horizontal-outline" style="color: var(--coral); font-size: 28px;"></ion-icon>
-                </div>
-                <h3>Intercambia</h3>
-                <p>Cambia libros con lectores cercanos a ti de forma totalmente gratuita</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon-bg" style="background: #81b29a28;">
-                    <ion-icon name="search-outline" style="color: var(--green); font-size: 28px;"></ion-icon>
-                </div>
-                <h3>Descubre</h3>
-                <p>Encuentra tu próxima lectura favorita entre miles de títulos</p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon-bg" style="background: #f2cc8f28;">
-                    <ion-icon name="people-outline" style="color: var(--gold); font-size: 28px;"></ion-icon>
-                </div>
-                <h3>Conecta</h3>
-                <p>Únete a una comunidad vibrante de amantes de los libros</p>
-            </div>
+        <div class="hero-pill">
+            <ion-icon name="leaf-outline"></ion-icon>
+            Intercambio gratuito y sostenible
         </div>
-    </section>
 
-    <!-- INSTALL GUIDE -->
+        <h1 class="hero-title">Book<em>merang</em></h1>
+
+        <p class="hero-tagline">
+            Intercambia libros con tu comunidad y da una segunda vida a tus lecturas favoritas
+        </p>
+
+        <div class="hero-actions">
+            <button class="btn-primary" onclick="handleStart()">
+                Comenzar ahora
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+            <a href="#how" class="btn-ghost">
+                ¿Cómo funciona?
+                <ion-icon name="chevron-down-outline"></ion-icon>
+            </a>
+        </div>
+    </div>
+
+    <div class="scroll-cue">
+        <span>Descubre</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+
+<!-- ══════════ FEATURES ══════════ -->
+<section class="features" id="features">
+    <p class="sec-eyebrow sr">Por qué elegirnos</p>
+    <h2 class="sec-title sr sr-d1">¿Por qué <em>Bookmerang</em>?</h2>
+
+    <div class="features-grid">
+        <div class="feat-card" style="--accent: var(--coral)">
+            <span class="feat-ghost-num">01</span>
+            <div class="feat-icon" style="background: var(--coral-faint);">
+                <ion-icon name="swap-horizontal-outline" style="color:var(--coral)"></ion-icon>
+            </div>
+            <h3>Intercambia</h3>
+            <p>Conecta con lectores cerca de ti y cambia libros de forma totalmente gratuita. Sin costes, sin intermediarios.</p>
+        </div>
+
+        <div class="feat-card" style="--accent: var(--green)">
+            <span class="feat-ghost-num">02</span>
+            <div class="feat-icon" style="background: var(--green-faint);">
+                <ion-icon name="search-outline" style="color:var(--green)"></ion-icon>
+            </div>
+            <h3>Descubre</h3>
+            <p>Explora miles de títulos disponibles en tu zona y encuentra tu próxima lectura favorita.</p>
+        </div>
+
+        <div class="feat-card" style="--accent: var(--gold)">
+            <span class="feat-ghost-num">03</span>
+            <div class="feat-icon" style="background: var(--gold-faint);">
+                <ion-icon name="people-outline" style="color:var(--gold)"></ion-icon>
+            </div>
+            <h3>Conecta</h3>
+            <p>Únete a una comunidad vibrante de amantes de los libros y comparte tu pasión por la lectura.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="how" id="how">
+    <p class="sec-eyebrow sr">El proceso</p>
+    <h2 class="sec-title sr sr-d1">¿Cómo <em>funciona</em>?</h2>
+
+    <div class="steps-wrap">
+        <div class="step-connector" id="stepLine"></div>
+        <div class="steps-grid">
+
+            <div class="step">
+                <div class="step-icon-box" style="color:var(--coral)">
+                    <ion-icon name="cloud-upload-outline" style="color:var(--coral)"></ion-icon>
+                </div>
+                <div class="step-circle" style="--c:var(--coral)">1</div>
+                <h3>Publica tu libro</h3>
+                <p>Añade los libros que ya has leído y quieres compartir con la comunidad.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-icon-box">
+                    <ion-icon name="search-circle-outline" style="color:var(--gold)"></ion-icon>
+                </div>
+                <div class="step-circle" style="--c:var(--gold)">2</div>
+                <h3>Encuentra uno</h3>
+                <p>Busca el libro que te apetezca leer entre los disponibles en tu zona.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-icon-box">
+                    <ion-icon name="swap-horizontal-outline" style="color:var(--green)"></ion-icon>
+                </div>
+                <div class="step-circle" style="--c:var(--green)">3</div>
+                <h3>¡Intercambia!</h3>
+                <p>Queda con el otro lector y haz el intercambio. Fácil, gratis y sostenible.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ INSTALL ══════════ -->
+<section class="install-section">
     <div class="install-wrapper">
-        <div class="install-card">
+        <p class="sec-eyebrow sr" style="margin-bottom:14px">App móvil</p>
+        <h2 class="sec-title sr sr-d1" style="margin-bottom:40px">Llévala en tu <em>bolsillo</em></h2>
+
+        <div class="install-card" id="installCard">
             <div class="install-header" onclick="toggleInstall()">
-                <div class="install-header-left">
-                    <div style="background: #e07a5f20; padding: 8px; border-radius: 10px; display: flex;">
-                        <ion-icon name="phone-portrait-outline" style="color: var(--coral);"></ion-icon>
+                <div class="ih-left">
+                    <div class="ih-icon">
+                        <ion-icon name="phone-portrait-outline"></ion-icon>
                     </div>
-                    <span>Añade Bookmerang a tu móvil</span>
+                    <div class="ih-text">
+                        <strong>Añade Bookmerang a tu móvil</strong>
+                        <span>Instálala como app nativa gratuita</span>
+                    </div>
                 </div>
-                <ion-icon name="chevron-down-outline" id="chevron"></ion-icon>
+                <ion-icon name="chevron-down-outline" class="ih-chevron" id="chevron"></ion-icon>
             </div>
-            
+
             <div class="install-body" id="installContent">
-                <div class="browser-badge">
-                    <ion-icon name="information-circle-outline"></ion-icon>
-                    <span id="browserName">Tu navegador</span>
-                </div>
-                <div id="stepsList">
-                    <!-- Pasos dinámicos -->
+                <div class="install-body-inner">
+                    <div class="browser-pill">
+                        <ion-icon name="information-circle-outline"></ion-icon>
+                        <span id="browserName">Tu navegador</span>
+                    </div>
+                    <div id="stepsList"></div>
                 </div>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-logo">
-            <div class="footer-icon">
-                <ion-icon name="book-outline" style="font-size: 16px;"></ion-icon>
-            </div>
-            <span style="font-weight: 700; font-size: 20px;">Bookmerang</span>
+<!-- ══════════ CTA BAND ══════════ -->
+<section class="cta-band">
+    <h2>¿Listo para <em>intercambiar</em>?</h2>
+    <p>Únete hoy. Es gratis, siempre.</p>
+    <button class="btn-primary" onclick="handleStart()" style="font-size:15px;padding:14px 34px">
+        Empezar gratis
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+    </button>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+    <a href="#" class="footer-logo-wrap">
+        <div class="footer-logo-icon">
+            <ion-icon name="book-outline"></ion-icon>
         </div>
+        <span class="footer-logo-name">Bookmerang</span>
+    </a>
+    <p class="footer-tagline">Da una segunda vida a tus libros</p>
+    <div class="social-row">
+        <a href="https://www.instagram.com/bookmerang.app/" class="social-btn" aria-label="Instagram">
+            <ion-icon name="logo-instagram"></ion-icon>
+        </a>
+        <a href="https://www.tiktok.com/@bookmerang.app" class="social-btn" aria-label="TikTok">
+            <ion-icon name="logo-tiktok"></ion-icon>
+        </a>
+    </div>
+    <div class="footer-rule"></div>
+    <p class="footer-copy">© 2026 Bookmerang. Todos los derechos reservados.</p>
+</footer>
 
-        <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 12px; opacity: 0.6;">Síguenos</p>
-        
-        <div class="social-links">
-            <a href="https://www.instagram.com/bookmerang.app/" class="social-btn"><ion-icon name="logo-instagram"></ion-icon></a>
-            <a href="https://www.tiktok.com/@bookmerang.app" class="social-btn"><ion-icon name="logo-tiktok"></ion-icon></a>
+<script>
+/* ── Existing logic ── */
+function handleStart() {
+    localStorage.setItem('hasVisited', 'true');
+    alert('Redirigiendo a la App... (En un entorno real, aquí irías a /login)');
+}
+
+function toggleInstall() {
+    const content  = document.getElementById('installContent');
+    const chevron  = document.getElementById('chevron');
+    const isActive = content.classList.contains('active');
+    content.classList.toggle('active');
+    chevron.classList.toggle('up');
+}
+
+const INSTALL_STEPS = {
+    'safari-ios': {
+        title: 'Safari (iPhone / iPad)',
+        steps: [
+            "Toca el icono Compartir (□↑) en la barra inferior",
+            "Selecciona 'Añadir a pantalla de inicio'",
+            "Pulsa 'Añadir' para confirmar"
+        ]
+    },
+    'chrome-android': {
+        title: 'Chrome (Android)',
+        steps: [
+            "Toca el icono ⋮ en la esquina superior derecha",
+            "Selecciona 'Añadir a la pantalla de inicio'",
+            "Pulsa 'Añadir' para confirmar"
+        ]
+    },
+    'other': {
+        title: 'Tu navegador',
+        steps: [
+            "Abre el menú de tu navegador (⋮ o ···)",
+            "Busca 'Instalar app' o 'Añadir a pantalla de inicio'",
+            "Confirma para tener acceso rápido"
+        ]
+    }
+};
+
+function detectBrowser() {
+    const ua    = navigator.userAgent;
+    const isIOS = /iPhone|iPad|iPod/.test(ua);
+    let type    = 'other';
+    if (isIOS) type = 'safari-ios';
+    else if (/Android/.test(ua) && /Chrome/.test(ua)) type = 'chrome-android';
+
+    const info = INSTALL_STEPS[type];
+    document.getElementById('browserName').textContent = info.title;
+    document.getElementById('stepsList').innerHTML = info.steps.map((s, i) => `
+        <div class="step-row">
+            <div class="step-dot">${i + 1}</div>
+            <p>${s}</p>
         </div>
+    `).join('');
+}
 
-        <p class="copyright">© 2026 Bookmerang. Todos los derechos reservados.</p>
-    </footer>
+/* ── Navbar scroll ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, { passive: true });
 
-    <script>
-        // Lógica de navegación simulada
-        function handleStart() {
-            localStorage.setItem("hasVisited", "true");
-            alert("Redirigiendo a la App... (En un entorno real, aquí irías a /login)");
+/* ── Book open / close toggle ── */
+let bookOpen = false;
+function toggleBook() {
+    bookOpen = !bookOpen;
+    document.getElementById('bookScene').classList.toggle('is-open', bookOpen);
+    document.getElementById('bookWrap').classList.toggle('opened', bookOpen);
+}
+/* auto demo */
+setTimeout(() => {
+    toggleBook();
+    setTimeout(toggleBook, 2800);
+}, 1100);
+
+/* ── Floating book spines ── */
+(function spawnBooks() {
+    const container = document.querySelector('.floating-books');
+    const palette   = ['#e07a5f','#81b29a','#f2cc8f','#3d405b','#c06a4f','#a4c4ae','#d4a574'];
+    for (let i = 0; i < 14; i++) {
+        const el  = document.createElement('div');
+        const w   = 14 + Math.random() * 22;
+        const h   = 70 + Math.random() * 90;
+        const rot = -18 + Math.random() * 36;
+        const dur = 4.5 + Math.random() * 4;
+        const del = -(Math.random() * 5);
+        const clr = palette[Math.floor(Math.random() * palette.length)];
+        el.className = 'drift-book';
+        Object.assign(el.style, {
+            width: w + 'px', height: h + 'px',
+            left: Math.random() * 100 + '%',
+            top:  Math.random() * 100 + '%',
+            background: clr,
+            '--rot': rot + 'deg',
+            '--dur': dur + 's',
+            '--del':  del + 's',
+        });
+        container.appendChild(el);
+    }
+})();
+
+/* ── IntersectionObserver: generic reveal ── */
+const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
         }
+    });
+}, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
 
-        // Lógica del acordeón e instalación
-        function toggleInstall() {
-            const content = document.getElementById('installContent');
-            const chevron = document.getElementById('chevron');
-            const isActive = content.classList.contains('active');
-            
-            content.classList.toggle('active');
-            chevron.style.transform = isActive ? 'rotate(0deg)' : 'rotate(180deg)';
-        }
+document.querySelectorAll(
+    '.sr, .feat-card, .step, .install-card'
+).forEach(el => io.observe(el));
 
-        // Detección de navegador
-        const INSTALL_STEPS = {
-            "safari-ios": {
-                title: "Safari (iPhone / iPad)",
-                steps: ["Toca el icono Compartir (□↑) en la barra inferior", "Selecciona 'Añadir a pantalla de inicio'", "Pulsa 'Añadir' para confirmar"]
-            },
-            "chrome-android": {
-                title: "Chrome (Android)",
-                steps: ["Toca el icono ⋮ en la esquina superior derecha", "Selecciona 'Añadir a la pantalla de inicio'", "Pulsa 'Añadir' para confirmar"]
-            },
-            "other": {
-                title: "Tu navegador",
-                steps: ["Abre el menú de tu navegador (⋮ o ···)", "Busca 'Instalar app' o 'Añadir a pantalla de inicio'", "Confirma para tener acceso rápido"]
-            }
-        };
+/* ── Steps connector line ── */
+const stepLine   = document.getElementById('stepLine');
+const lineObserver = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { stepLine.classList.add('visible'); lineObserver.disconnect(); }
+}, { threshold: 0.5 });
+lineObserver.observe(stepLine);
 
-        function detectBrowser() {
-            const ua = navigator.userAgent;
-            const isIOS = /iPhone|iPad|iPod/.test(ua);
-            let type = "other";
-
-            if (isIOS) {
-                type = "safari-ios";
-            } else if (/Android/.test(ua) && /Chrome/.test(ua)) {
-                type = "chrome-android";
-            }
-
-            const info = INSTALL_STEPS[type];
-            document.getElementById('browserName').innerText = info.title;
-            
-            const list = document.getElementById('stepsList');
-            list.innerHTML = info.steps.map((step, i) => `
-                <div class="step">
-                    <div class="step-num">${i + 1}</div>
-                    <p>${step}</p>
-                </div>
-            `).join('');
-        }
-
-        // Inicializar
-        detectBrowser();
-    </script>
+/* ── Init ── */
+detectBrowser();
+</script>
 </body>
 </html>
