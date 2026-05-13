@@ -93,7 +93,7 @@
             min-height: 100svh;
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
-            padding: 120px 24px 80px;
+            padding: 120px 24px 140px;
             position: relative; overflow: hidden;
             background: var(--cream);
         }
@@ -829,7 +829,7 @@
 /* ── Existing logic ── */
 function handleStart() {
     localStorage.setItem('hasVisited', 'true');
-    alert('Redirigiendo a la App... (En un entorno real, aquí irías a /login)');
+    window.location.href = 'https://bookmerang-frontend-launch.whitedune-16348441.spaincentral.azurecontainerapps.io';
 }
 
 function toggleInstall() {
